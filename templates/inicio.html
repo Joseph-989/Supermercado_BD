@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}
+Inicio - Supermercado
+{% endblock %}
+
+{% block contenido %}
+
+<div class="text-center mb-5">
+
+    <h1 class="display-5 fw-bold text-success">
+        Bienvenido al supermercado
+    </h1>
+
+    <p class="lead text-secondary">
+        Portal de compras en línea
+    </p>
+
+    <p>Seleccione su tipo de acceso al sistema.</p>
+
+</div>
+
+<div class="row g-4">
+
+    <!-- Cliente mantenedor -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <h3>Cliente mantenedor</h3>
+
+                <p>
+                    Administración de productos,
+                    precios e inventario.
+                </p>
+
+                <a href="{{ url_for('mantenedor') }}"
+                   class="btn btn-dark">
+                    Ingresar
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Cliente comprador -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <h3>Cliente comprador</h3>
+
+                <p>
+                    Catálogo de productos y
+                    carrito de compras.
+                </p>
+
+                <a href="{{ url_for('comprador') }}"
+                   class="btn btn-success">
+                    Ingresar
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Cliente solo lectura -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <h3>Cliente solo lectura</h3>
+
+                <p>
+                    Consulta de productos
+                    y precios disponibles.
+                </p>
+
+                <a href="{{ url_for('consulta') }}"
+                   class="btn btn-primary">
+                    Consultar
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

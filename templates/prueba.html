@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Prueba cliente-servidor{% endblock %}
+
+{% block contenido %}
+
+<h1>Prueba de comunicación</h1>
+
+<form action="{{ url_for('prueba') }}" method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Nombre del producto</label>
+
+        <input type="text"
+               name="nombre"
+               class="form-control"
+               required>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Enviar al servidor
+    </button>
+
+</form>
+
+{% if mensaje %}
+    <div class="alert alert-success mt-4">
+        {{ mensaje }}
+    </div>
+{% endif %}
+
+{% endblock %}

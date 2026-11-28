@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{% block titulo %}Supermercado{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-dark bg-success">
+        <div class="container">
+
+            <a class="navbar-brand"
+               href="{{ url_for('inicio') }}">
+                Supermercado
+            </a>
+
+            <a class="btn btn-outline-light"
+               href="{{ url_for('inicio') }}">
+                Inicio
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container py-5 flex-grow-1">
+
+        {% block contenido %}
+        {% endblock %}
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-dark text-white text-center py-3">
+
+        <p class="mb-0">
+            Portal de compras de supermercado
+        </p>
+
+        <small>
+            Proyecto Final - Bases de Datos
+        </small>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}">
+    </script>
+
+</body>
+</html>
